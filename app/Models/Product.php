@@ -13,8 +13,7 @@ class Product extends Model
         'stock_product',
         'price_product',
         'desc_product',
-        'id_category',
+        'id_category',      
     ];
-
-    
+   
 }
