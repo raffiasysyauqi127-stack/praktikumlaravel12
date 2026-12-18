@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
-       protected $table = 'products';
+    protected $table = 'products';
     protected $primaryKey = 'id_product';
     protected $fillable = [
         'name_product',
@@ -15,5 +16,14 @@ class Product extends Model
         'desc_product',
         'id_category',      
     ];
+
+    public function category(): BelongsTo
+    {
+    return $this->belongsTo(
+        CategoryProduct::class,
+        'id_category',
+        'id_category'
+    );
+    }
    
 }

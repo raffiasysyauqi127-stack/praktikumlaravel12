@@ -1,8 +1,11 @@
+
 <?php
+
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProductApiController;
 use App\Http\Controllers\Api\CategoryApiController;
-use Illuminate\Support\Facades\Route;
 
+// 1. Endpoint untuk memastikan REST API berjalan
 Route::get('/test', function () {
     return response()->json([
         'success' => true,
@@ -10,14 +13,8 @@ Route::get('/test', function () {
     ], 200);
 });
 
-Route::get('/products', [ProductApiController::class, 'index'])
-    ->name('api.products.index');
+// 2. CRUD REST API Products
+Route::apiResource('products', ProductApiController::class);
 
-Route::get('/products/{id}', [ProductApiController::class, 'show'])
-    ->name('api.products.show');
-
-Route::get('/categories', [CategoryApiController::class, 'index'])
-    ->name('api.categories.index');
-
-Route::get('/categories/{id}', [CategoryApiController::class, 'show'])
-    ->name('api.categories.show');
+// 3. CRUD REST API Categories
+Route::apiResource('categories', CategoryApiController::class);
